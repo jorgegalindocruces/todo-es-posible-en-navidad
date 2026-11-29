@@ -5,12 +5,11 @@
 const CONFIG = {
   // Enlace de compra/reserva de cada función.
   // Si se deja vacío (""), el botón muestra "Entradas próximamente".
-  // Si las cuatro funciones usan el mismo enlace, todos los botones "Consigue tu entrada" llevan a él.
+  // Si las tres funciones usan el mismo enlace, todos los botones "Consigue tu entrada" llevan a él.
   tickets: {
     "11-dec-1730": "",
     "12-dec-1700": "",
-    "12-dec-1900": "",
-    "13-dec-1130": ""
+    "12-dec-1930": ""
   },
 
   // Fechas y horarios. "id" debe coincidir con una clave de "tickets".
@@ -19,8 +18,7 @@ const CONFIG = {
   shows: [
     { id: "11-dec-1730", day: "11", month: "diciembre", weekday: "viernes", time: "17:30" },
     { id: "12-dec-1700", day: "12", month: "diciembre", weekday: "sábado",  time: "17:00" },
-    { id: "12-dec-1900", day: "12", month: "diciembre", weekday: "sábado",  time: "19:00" },
-    { id: "13-dec-1130", day: "13", month: "diciembre", weekday: "domingo", time: "11:30" }
+    { id: "12-dec-1930", day: "12", month: "diciembre", weekday: "sábado",  time: "19:30" }
   ],
 
   contactEmail: "viajeparis2027@gmail.com",
@@ -67,7 +65,7 @@ function renderShows() {
           <div class="ticket__body">
             <p class="ticket__show">Una Navidad Diferente</p>
             <p class="ticket__time"><span class="visually-hidden">Hora: </span>${show.time}<small> h</small></p>
-            <p class="ticket__price">Donativo · 5 €</p>
+            <p class="ticket__price">Entrada · 6 €</p>
             ${action}
           </div>
         </li>`;
@@ -76,7 +74,7 @@ function renderShows() {
 }
 
 function setupMainCta() {
-  // Si las cuatro funciones comparten un único enlace, los botones "Consigue tu entrada"
+  // Si las tres funciones comparten un único enlace, los botones "Consigue tu entrada"
   // llevan directamente a él. Si no, bajan hasta la lista de funciones.
   const links = Object.values(CONFIG.tickets).map((l) => l.trim()).filter(Boolean);
   const uniqueLinks = [...new Set(links)];

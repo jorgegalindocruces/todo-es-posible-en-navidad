@@ -35,14 +35,13 @@ En `js/main.js`, pega el enlace de cada función entre las comillas:
 tickets: {
   "11-dec-1730": "https://enlace-de-la-funcion-del-11",
   "12-dec-1700": "https://enlace-de-la-funcion-del-12-a-las-17",
-  "12-dec-1900": "",
-  "13-dec-1130": ""
+  "12-dec-1930": ""
 },
 ```
 
 - Si el enlace está vacío (`""`), el botón muestra **«Entradas próximamente»**.
 - Si tiene enlace, el botón muestra **«Consigue tu entrada»** y abre el enlace en otra pestaña.
-- Si las cuatro funciones usan **el mismo enlace**, todos los botones «Consigue tu entrada» de la página (portada, viaje y final) llevan directamente a él. Si no, bajan hasta la lista de funciones.
+- Si las tres funciones usan **el mismo enlace**, todos los botones «Consigue tu entrada» de la página (portada, viaje y final) llevan directamente a él. Si no, bajan hasta la lista de funciones.
 - Opcional, para Google: en el bloque JSON-LD de `index.html` (ver apartado 8), añade el enlace dentro de `"offers"` de esa función, por ejemplo `"url": "https://enlace-de-la-funcion-del-11",` justo encima de `"price"`.
 
 ## 2. Cambiar fechas y horarios
@@ -58,10 +57,10 @@ Las tarjetas de «Elige tu función» se actualizan solas (el día de la semana 
 
 Hay además varios sitios con fechas escritas a mano que **hay que actualizar a la vez**:
 - `index.html`: las tarjetas escritas dentro de `<ul class="tickets" data-shows>`. Las lee Google y las ve quien no tiene JavaScript.
-- `index.html`: la línea «11 · 12 · 13 diciembre» aparece en la portada y en el bloque final (busca `dates__days`).
+- `index.html`: la línea «11 · 12 diciembre» aparece en la portada y en el bloque final (busca `dates__days`).
 - `index.html`: el bloque `<script type="application/ld+json">` del principio (datos para Google). Cambia `"startDate"` de cada función con el formato `2026-12-11T17:30:00+01:00` (año-mes-díaThora:minutos:00+01:00).
-- `index.html`: las etiquetas `description`, `og:description` y `twitter:description` dicen «11, 12 y 13 de diciembre».
-- `assets/og-image.svg` / `og-image.png`: la imagen para compartir dice «11, 12 y 13 de diciembre».
+- `index.html`: las etiquetas `description`, `og:description` y `twitter:description` dicen «11 y 12 de diciembre».
+- `assets/og-image.svg` / `og-image.png`: la imagen para compartir dice «11 y 12 de diciembre».
 
 ## 3. Añadir el cartel oficial
 
@@ -70,7 +69,7 @@ Para que el cartel aparezca al compartir el enlace por WhatsApp:
 1. Exporta el cartel en **JPG o PNG**, idealmente de **1200 × 630 px** (horizontal). WhatsApp no muestra SVG.
 2. Guárdalo como `assets/og-image.png` (sustituyendo el actual), o con otro nombre y cambia esta línea en `index.html`:
    ```html
-   <meta property="og:image" content="https://todoesposibleteatro.es/assets/og-image.png">
+   <meta property="og:image" content="https://todoesposibleteatro.es/assets/og-image.png?v=2">
    ```
    La dirección tiene que ser completa (con `https://`).
 
@@ -196,7 +195,7 @@ y abre http://localhost:8000
 
 ## 8. SEO e indexación (que salga en Google)
 
-La web ya lleva todo lo necesario para Google: título y descripción, dirección oficial (`canonical`), mapa del sitio (`sitemap.xml`) y **datos estructurados** de las cuatro funciones (fecha, hora, lugar y precio), que permiten que Google la muestre como evento.
+La web ya lleva todo lo necesario para Google: título y descripción, dirección oficial (`canonical`), mapa del sitio (`sitemap.xml`) y **datos estructurados** de las tres funciones (fecha, hora, lugar y precio), que permiten que Google la muestre como evento.
 
 Lo que **no se puede hacer automáticamente** es avisar a Google, porque hay que demostrar con una cuenta de Google que la web es tuya. Se hace una sola vez:
 
