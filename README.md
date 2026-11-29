@@ -39,7 +39,7 @@ tickets: {
 },
 ```
 
-- Si el enlace está vacío (`""`), el botón muestra **«Entradas próximamente»**.
+- Si el enlace está vacío (`""`), el botón muestra **«A la venta desde el 1 de diciembre»** (las entradas se venden en el colegio y en Joyería Novojoya; ver «Venta de entradas» en `index.html`).
 - Si tiene enlace, el botón muestra **«Consigue tu entrada»** y abre el enlace en otra pestaña.
 - Si las tres funciones usan **el mismo enlace**, todos los botones «Consigue tu entrada» de la página (portada, viaje y final) llevan directamente a él. Si no, bajan hasta la lista de funciones.
 - Opcional, para Google: en el bloque JSON-LD de `index.html` (ver apartado 8), añade el enlace dentro de `"offers"` de esa función, por ejemplo `"url": "https://enlace-de-la-funcion-del-11",` justo encima de `"price"`.

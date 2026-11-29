@@ -4,7 +4,7 @@
    ========================================================= */
 const CONFIG = {
   // Enlace de compra/reserva de cada función.
-  // Si se deja vacío (""), el botón muestra "Entradas próximamente".
+  // Si se deja vacío (""), el botón muestra "A la venta desde el 1 de diciembre".
   // Si las tres funciones usan el mismo enlace, todos los botones "Consigue tu entrada" llevan a él.
   tickets: {
     "11-dec-1730": "",
@@ -52,7 +52,7 @@ function renderShows() {
 
       const action = link
         ? `<a class="btn btn--ticket" href="${link}" target="_blank" rel="noopener" aria-label="Consigue tu entrada para el ${when} (se abre en otra pestaña)">Consigue tu entrada</a>`
-        : `<span class="btn btn--ticket btn--soon" role="note" aria-label="Entradas próximamente para el ${when}">Entradas próximamente</span>`;
+        : `<span class="btn btn--ticket btn--soon" role="note" aria-label="Entradas a la venta desde el 1 de diciembre para el ${when}">A la venta desde el 1 de diciembre</span>`;
 
       return `
         <li class="ticket reveal" style="--i:${index}">
